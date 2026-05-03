@@ -1,0 +1,54 @@
+package day40;
+
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+
+import org.apache.poi.xssf.usermodel.XSSFRow;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+//Excel-->workbook-->sheet--->rows--->cells
+public class WritingDataIntoExcel {
+
+	public static void main(String[] args) throws IOException
+	
+	
+	{
+		//Locate Excel File
+		
+		FileOutputStream file=new FileOutputStream(System.getProperty("user.dir")+"\\testdata\\myfile.xlsx");
+		
+		//create workbook
+		XSSFWorkbook workbook=new XSSFWorkbook();
+		
+		//Create Sheet
+		XSSFSheet sheet=workbook.createSheet("Data");
+		
+		//Create rows and columns in that rows
+		XSSFRow row1=sheet.createRow(0);
+		row1.createCell(0).setCellValue("java");
+		row1.createCell(1).setCellValue(19);
+		row1.createCell(2).setCellValue("Automation");
+		XSSFRow row2=sheet.createRow(1);
+		row2.createCell(0).setCellValue("Python");
+		row2.createCell(1).setCellValue(4);
+		row2.createCell(2).setCellValue("Automation");
+		XSSFRow row3=sheet.createRow(2);
+		row3.createCell(0).setCellValue("C#");
+		row3.createCell(1).setCellValue(5);
+		row3.createCell(2).setCellValue("Automation");
+		
+		workbook.write(file);
+		workbook.close();
+		file.close();
+		
+		
+		System.out.println("--------File is Created-------");
+		
+		
+		
+	}
+
+}
